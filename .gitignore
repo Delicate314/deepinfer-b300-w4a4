@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*.log
+*.json.tmp
+.DS_Store
+._*
+build/
+dist/
+*.egg-info/
+traces/
+*.ncu-rep
+*.nsys-rep

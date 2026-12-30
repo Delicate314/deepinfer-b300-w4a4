@@ -1,0 +1,41 @@
+{
+  "tag": "p3_soak_prefill_skip",
+  "env": {
+    "DEEPINFER_MOE_W4A4": "1",
+    "DEEPINFER_MOE_W4A4_POLICY": "auto",
+    "DEEPINFER_MOE_W4A4_MIN_TOKENS": "256",
+    "DEEPINFER_MOE_W4A4_SKIP_LAYERS": "0,39",
+    "DEEPINFER_EXPERT_REARRANGEMENT_STEP_INTERVAL": "30"
+  },
+  "passed": 40,
+  "total": 40,
+  "pass_pct": 100.0,
+  "elapsed_s": 46.72,
+  "per_rank": [
+    {
+      "rank": 0,
+      "jobs_per_wave": 12,
+      "eplb_rearrange": -1,
+      "eplb_steps": -1
+    },
+    {
+      "rank": 1,
+      "jobs_per_wave": 0,
+      "eplb_rearrange": -1,
+      "eplb_steps": -1
+    },
+    {
+      "rank": 2,
+      "jobs_per_wave": 2,
+      "eplb_rearrange": -1,
+      "eplb_steps": -1
+    },
+    {
+      "rank": 3,
+      "jobs_per_wave": 6,
+      "eplb_rearrange": -1,
+      "eplb_steps": -1
+    }
+  ],
+  "failed": []
+}

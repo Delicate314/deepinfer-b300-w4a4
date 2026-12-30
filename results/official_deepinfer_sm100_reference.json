@@ -1,0 +1,38 @@
+{
+  "source": "Digitized from upstream deepseek-ai/DeepInfer (commit cdd32f0) official Pareto charts: doc/images/prefill_pareto.png, doc/images/decode_pareto.png, doc/images/wide_ep_decode_pareto.png",
+  "note": "Values are sub-pixel digitized from the official PNG axes and algebraically cross-checked against plot_pareto.py formulas (prefill: latency_ms = batch_size / tok_per_s * 1000; decode: tok_per_s_gpu = tok_per_s_user * decode_num_requests with nextn=3, acceptance=75%, tau=3.25).",
+  "prefill_sm100_ep4dp4_w4a8": {
+    "topology": "EP4DP4 | 384+32 experts | context 131,072 | Decoder Bounded Replay (140 tokens)",
+    "points": [
+      {"prefill_batch_size": 4096,  "latency_ms": 59.7,  "tokens_per_s_per_gpu": 68610},
+      {"prefill_batch_size": 8192,  "latency_ms": 103.8, "tokens_per_s_per_gpu": 78929},
+      {"prefill_batch_size": 16384, "latency_ms": 190.8, "tokens_per_s_per_gpu": 85852},
+      {"prefill_batch_size": 32768, "latency_ms": 372.5, "tokens_per_s_per_gpu": 87963},
+      {"prefill_batch_size": 65536, "latency_ms": 744.4, "tokens_per_s_per_gpu": 88035}
+    ]
+  },
+  "decode_sm100_ep8dp8_w4a8": {
+    "topology": "EP8DP8 | 384+32 experts (52 routed/GPU) | context 131,072 | nextn=3 | tau=3.25",
+    "source_image": "doc/images/wide_ep_decode_pareto.png",
+    "points": [
+      {"decode_num_requests": 8,   "per_user_tok_s": 238.5, "tokens_per_s_per_gpu": 1908},
+      {"decode_num_requests": 16,  "per_user_tok_s": 230.1, "tokens_per_s_per_gpu": 3681},
+      {"decode_num_requests": 32,  "per_user_tok_s": 220.1, "tokens_per_s_per_gpu": 7044},
+      {"decode_num_requests": 64,  "per_user_tok_s": 197.8, "tokens_per_s_per_gpu": 12657},
+      {"decode_num_requests": 128, "per_user_tok_s": 150.1, "tokens_per_s_per_gpu": 19218},
+      {"decode_num_requests": 256, "per_user_tok_s": 97.7,  "tokens_per_s_per_gpu": 25016}
+    ]
+  },
+  "decode_sm100_ep64dp64_w4a8": {
+    "topology": "EP64DP64 | 384+64 experts (7 routed/GPU, NVL72) | context 131,072 | nextn=3 | tau=3.25",
+    "source_image": "doc/images/decode_pareto.png",
+    "points": [
+      {"decode_num_requests": 8,   "per_user_tok_s": 352.5, "tokens_per_s_per_gpu": 2820},
+      {"decode_num_requests": 16,  "per_user_tok_s": 339.2, "tokens_per_s_per_gpu": 5427},
+      {"decode_num_requests": 32,  "per_user_tok_s": 327.5, "tokens_per_s_per_gpu": 10479},
+      {"decode_num_requests": 64,  "per_user_tok_s": 282.1, "tokens_per_s_per_gpu": 18055},
+      {"decode_num_requests": 128, "per_user_tok_s": 186.7, "tokens_per_s_per_gpu": 23901},
+      {"decode_num_requests": 256, "per_user_tok_s": 108.4, "tokens_per_s_per_gpu": 27761}
+    ]
+  }
+}
